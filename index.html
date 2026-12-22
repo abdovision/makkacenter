@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سنتر مكة | تواصلوا معنا عبر جميع منصاتنا</title>
+    <meta name="description" content="تواصلوا مع سنتر مكة عبر واتساب، فيسبوك، تيك توك، وتيليجرام.">
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           DESIGN TOKENS & RESET
+           ========================================== */
+        :root {
+            --makka-navy: #1B2B48;
+            --makka-navy-dark: #121E33;
+            --makka-gold: #C5A059;
+            --makka-gold-soft: rgba(197, 160, 89, 0.25);
+            --bg-page: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --text-primary: #1B2B48;
+            --text-secondary: #526075;
+            --border-subtle: #E6EBF2;
+            --shadow-card: 0 20px 50px -15px rgba(27, 43, 72, 0.12), 0 4px 12px -2px rgba(27, 43, 72, 0.05);
+            --radius-card: 28px;
+            --radius-btn: 18px;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(197, 160, 89, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(27, 43, 72, 0.06) 0%, transparent 45%);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        /* ==========================================
+           MAIN CARD CONTAINER
+           ========================================== */
+        .card {
+            width: 100%;
+            max-width: 430px;
+            background-color: var(--bg-card);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(27, 43, 72, 0.06);
+            overflow: hidden;
+            position: relative;
+            animation: cardEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================
+           TOP ISLAMIC GEOMETRIC ARCH ORNAMENT
+           ========================================== */
+        .top-ornament {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: -1px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .top-ornament svg {
+            width: 260px;
+            max-width: 80%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 3px 6px rgba(27, 43, 72, 0.12));
+        }
+
+        /* ==========================================
+           HEADER SECTION
+           ========================================== */
+        .header {
+            text-align: center;
+            padding: 14px 24px 24px;
+        }
+
+        .brand-title {
+            font-size: 2.35rem;
+            font-weight: 900;
+            color: var(--makka-navy);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+
+        .brand-subtitle {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .gold-divider {
+            width: 64px;
+            height: 4px;
+            border-radius: 999px;
+            margin: 16px auto 0;
+            background: linear-gradient(90deg, rgba(197, 160, 89, 0.25), var(--makka-gold), rgba(197, 160, 89, 0.25));
+        }
+
+        /* ==========================================
+           SOCIAL LINKS LIST
+           ========================================== */
+        .links-list {
+            padding: 0 22px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: var(--radius-btn);
+            background-color: #F8FAFC;
+            border: 1.5px solid var(--border-subtle);
+            text-decoration: none;
+            color: var(--makka-navy);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .social-btn:hover,
+        .social-btn:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px -8px var(--brand-shadow, rgba(27, 43, 72, 0.25));
+            background-color: var(--brand-color);
+            border-color: var(--brand-color);
+            color: #FFFFFF;
+            outline: none;
+        }
+
+        .social-btn:active {
+            transform: scale(0.985);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background-color: var(--brand-color);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px -2px var(--brand-shadow, rgba(0, 0, 0, 0.15));
+            transition: background-color 0.22s ease, transform 0.22s ease;
+        }
+
+        .social-btn:hover .icon-box,
+        .social-btn:focus-visible .icon-box {
+            background-color: rgba(255, 255, 255, 0.22);
+            box-shadow: none;
+        }
+
+        .icon-box svg {
+            width: 26px;
+            height: 26px;
+            fill: currentColor;
+            display: block;
+        }
+
+        .text-group {
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+        }
+
+        .btn-title {
+            font-size: 1.125rem;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .btn-sub {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            transition: color 0.22s ease;
+        }
+
+        .social-btn:hover .btn-sub,
+        .social-btn:focus-visible .btn-sub {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .arrow-icon {
+            width: 20px;
+            height: 20px;
+            color: #94A3B8;
+            flex-shrink: 0;
+            transition: transform 0.22s ease, color 0.22s ease;
+        }
+
+        .social-btn:hover .arrow-icon,
+        .social-btn:focus-visible .arrow-icon {
+            color: #FFFFFF;
+            transform: translateX(-4px);
+        }
+
+        /* Brand-Specific Accents */
+        .btn-whatsapp {
+            --brand-color: #25D366;
+            --brand-shadow: rgba(37, 211, 102, 0.35);
+        }
+
+        .btn-facebook {
+            --brand-color: #1877F2;
+            --brand-shadow: rgba(24, 119, 242, 0.35);
+        }
+
+        .btn-tiktok {
+            --brand-color: #000000;
+            --brand-shadow: rgba(0, 0, 0, 0.30);
+        }
+
+        .btn-telegram {
+            --brand-color: #229ED9;
+            --brand-shadow: rgba(34, 158, 217, 0.35);
+        }
+
+        /* ==========================================
+           FOOTER
+           ========================================== */
+        .footer {
+            background-color: #F8FAFC;
+            border-top: 1px solid var(--border-subtle);
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #7B8A9E;
+        }
+
+        /* ==========================================
+           RESPONSIVE ADJUSTMENTS
+           ========================================== */
+        @media (max-width: 380px) {
+            body {
+                padding: 14px 12px;
+            }
+            .brand-title {
+                font-size: 2rem;
+            }
+            .links-list {
+                padding: 0 16px 24px;
+            }
+            .social-btn {
+                padding: 12px 14px;
+            }
+            .icon-box {
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="card" aria-label="روابط التواصل لسنتر مكة">
+        <!-- Decorative Top Islamic Geometric Arch -->
+        <div class="top-ornament" aria-hidden="true">
+            <svg viewBox="0 0 320 82" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="islamicGeo" width="22" height="22" patternUnits="userSpaceOnUse">
+                        <path d="M11 0L22 11L11 22L0 11Z" fill="none" stroke="#C5A059" stroke-width="0.75" stroke-opacity="0.38"/>
+                        <circle cx="11" cy="11" r="2.8" fill="none" stroke="#C5A059" stroke-width="0.6" stroke-opacity="0.32"/>
+                    </pattern>
+                </defs>
+                <!-- Warm Gold Outer Arch -->
+                <path d="M18 0 H302 C272 29 246 37 225 43 C200 51 180 63 160 78 C140 63 120 51 95 43 C74 37 48 29 18 0 Z" fill="#C5A059"/>
+                <!-- Deep Navy Inner Arch -->
+                <path d="M26 0 H294 C266 26 242 34 222 40 C198 47 179 59 160 72 C141 59 122 47 98 40 C78 34 54 26 26 0 Z" fill="#1B2B48"/>
+                <!-- Subtle Geometric Pattern -->
+                <path d="M26 0 H294 C266 26 242 34 222 40 C198 47 179 59 160 72 C141 59 122 47 98 40 C78 34 54 26 26 0 Z" fill="url(#islamicGeo)"/>
+            </svg>
+        </div>
+
+        <!-- Brand Header -->
+        <header class="header">
+            <h1 class="brand-title">سنتر مكة</h1>
+            <p class="brand-subtitle">تواصلوا معنا عبر جميع منصاتنا</p>
+            <div class="gold-divider" aria-hidden="true"></div>
+        </header>
+
+        <!-- Social Media Links -->
+        <nav class="links-list" aria-label="منصات التواصل الاجتماعي">
+
+            <!-- 1. WhatsApp -->
+            <a href="https://wa.me/201119191572" target="_blank" rel="noopener noreferrer" class="social-btn btn-whatsapp">
+                <div class="btn-content">
+                    <span class="icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12.031 2C6.502 2 2 6.498 2 12.025c0 1.77.463 3.495 1.342 5.016L2 22l5.093-1.335a9.97 9.97 0 004.938 1.305h.004c5.528 0 10.026-4.498 10.026-10.025S17.559 2 12.031 2zm5.845 14.234c-.246.693-1.434 1.326-1.99 1.408-.508.075-1.168.107-1.884-.12-.434-.138-.993-.323-1.707-.631-3.005-1.298-4.967-4.327-5.117-4.527-.15-.2-1.222-1.627-1.222-3.103 0-1.477.774-2.203 1.049-2.503.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.515.25.601.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.313-.131.613.175.3.778 1.283 1.67 2.078 1.147 1.023 2.114 1.34 2.414 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.749.825 2.049.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/>
+                        </svg>
+                    </span>
+                    <div class="text-group">
+                        <span class="btn-title">واتساب</span>
+                        <span class="btn-sub" dir="ltr">+20 111 919 1572</span>
+                    </div>
+                </div>
+                <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+            <!-- 2. Facebook -->
+            <a href="https://www.facebook.com/share/18sLfHLvia/" target="_blank" rel="noopener noreferrer" class="social-btn btn-facebook">
+                <div class="btn-content">
+                    <span class="icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22 12.061C22 6.505 17.523 2 12 2S2 6.505 2 12.061c0 5.022 3.657 9.184 8.438 9.939v-7.03h-2.54v-2.91h2.54V9.845c0-2.522 1.492-3.915 3.777-3.915 1.094 0 2.238.197 2.238.197v2.476h-1.26c-1.243 0-1.63.775-1.63 1.57v1.888h2.773l-.443 2.91h-2.33v7.03C18.343 21.245 22 17.083 22 12.061z"/>
+                        </svg>
+                    </span>
+                    <div class="text-group">
+                        <span class="btn-title">فيسبوك</span>
+                        <span class="btn-sub">صفحتنا الرسمية على فيسبوك</span>
+                    </div>
+                </div>
+                <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+            <!-- 3. TikTok -->
+            <a href="https://www.tiktok.com/@maktabtmakaa?_r=1&_t=ZS-9CQtdmWkNv7" target="_blank" rel="noopener noreferrer" class="social-btn btn-tiktok">
+                <div class="btn-content">
+                    <span class="icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                        </svg>
+                    </span>
+                    <div class="text-group">
+                        <span class="btn-title">تيك توك</span>
+                        <span class="btn-sub" dir="ltr">@maktabtmakaa</span>
+                    </div>
+                </div>
+                <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+            <!-- 4. Telegram -->
+            <a href="https://t.me/Maka_here_at_any_time" target="_blank" rel="noopener noreferrer" class="social-btn btn-telegram">
+                <div class="btn-content">
+                    <span class="icon-box" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </span>
+                    <div class="text-group">
+                        <span class="btn-title">تيليجرام</span>
+                        <span class="btn-sub">تواصل معنا عبر تيليجرام</span>
+                    </div>
+                </div>
+                <svg class="arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </a>
+
+        </nav>
+
+        <!-- Minimal Footer -->
+        <footer class="footer">
+            © سنتر مكة
+        </footer>
+    </main>
+
+</body>
+</html>
